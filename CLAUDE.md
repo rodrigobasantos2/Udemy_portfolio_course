@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Practice project for a Claude Code course. Two static pages (`index.html` in this folder and an unrelated `../index.html`) with no build system, package manager, tests, or git repository. The only runnable code besides the pages is two Python scripts: the cover downloader and the sync script of the `atualizar-cursos` skill. Paths below are relative to this folder (`Portfolio`).
+Practice project for a Claude Code course. Two static pages (`index.html` in this folder and an unrelated `../index.html`) with no build system, package manager, or tests. This folder is a git repository (branch `main`, remote `https://github.com/rodrigobasantos2/Udemy_portfolio_course`, public); `../index.html` is outside it. The only runnable code besides the pages is two Python scripts: the cover downloader and the sync script of the `atualizar-cursos` skill. Paths below are relative to this folder (`Portfolio`).
 
 ## Running
 
