@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rodrigo Macedo | Cursos na Udemy</title>
+  <meta name="description" content="Catálogo dos cursos de Rodrigo Macedo na Udemy: IA, programação e automação.">
+  <link rel="icon" type="image/jpeg" href="foto-instrutor.jpg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+  <style>
+    :root {
+      --azul: #1240e0;
+      --texto: #0c1020;
+      --suave: #4c546b;
+      --borda: #8b93ab;
+      --claro: #eef2ff;
+      --margem: max(4vw, 16px);
+    }
+
+    * { box-sizing: border-box; margin: 0; min-width: 0; }
+    [hidden] { display: none !important; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #fff;
+      color: var(--texto);
+      font: 16px/1.5 Inter, "Segoe UI", sans-serif;
+    }
+    h1, h2, h3, .numeros strong { font-family: "Space Grotesk", "Segoe UI", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+    /* Cabeçalho */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px 48px;
+      padding: 36px var(--margem);
+      background: var(--azul);
+      color: #fff;
+    }
+    header :focus-visible { outline-color: #fff; }
+    h1 { font-size: 44px; line-height: 1.05; margin-bottom: 8px; }
+    .apresentacao { display: flex; align-items: center; gap: 24px; }
+    .foto { flex: none; width: 132px; height: 132px; border-radius: 50%; object-fit: cover; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 14px; }
+    .links a:not(.perfil) { padding: 10px 0; font-weight: 500; }
+    .links a:not(.perfil):hover { text-decoration: underline; }
+    .perfil { padding: 10px 18px; border-radius: 6px; background: #fff; color: var(--azul); font-weight: 600; }
+    .perfil:hover { background: var(--claro); }
+    .numeros { display: flex; flex-wrap: wrap; gap: 16px 40px; }
+    .numeros strong { display: block; font-size: 28px; line-height: 1.2; }
+    .numeros span { font-size: 14px; }
+
+    /* Filtros */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      align-content: start;
+      gap: 40px;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 32px var(--margem) 56px;
+    }
+    aside { align-self: start; position: sticky; top: 24px; }
+    aside h2 { font-size: 16px; margin-bottom: 8px; }
+    .temas { margin-bottom: 26px; }
+    .temas button {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 6px;
+      background: none;
+      text-align: left;
+    }
+    .temas button:hover { background: var(--claro); }
+    .temas button[aria-pressed="true"] { background: var(--azul); color: #fff; font-weight: 600; }
+    .niveis label { display: flex; align-items: center; gap: 10px; padding: 8px 12px; cursor: pointer; }
+    .niveis input { width: 18px; height: 18px; accent-color: var(--azul); }
+
+    .barra { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .barra input { flex: 1 1 260px; }
+    .barra input, .barra select { height: 46px; padding: 0 14px; border: 1px solid var(--borda); border-radius: 6px; background: #fff; }
+    .contagem { margin-bottom: 16px; font-size: 14px; color: var(--suave); }
+
+    /* Cursos */
+    .cursos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 22px; }
+    .curso { display: flex; flex-direction: column; border-radius: 6px; }
+    .curso img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--claro); }
+    .curso h3 { margin: 12px 0 6px; font-size: 17px; line-height: 1.3; }
+    .curso:hover h3 { color: var(--azul); text-decoration: underline; }
+    .curso p { font-size: 14px; }
+    .curso .resumo {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 8px;
+      color: var(--suave);
+    }
+    .curso .dados { margin-top: auto; font-weight: 500; }
+
+    .contorno { min-height: 48px; padding: 0 28px; border: 2px solid var(--azul); border-radius: 6px; background: #fff; color: var(--azul); font-weight: 600; }
+    .contorno:hover { background: var(--claro); }
+    #mais { display: block; margin: 36px auto 0; }
+    .vazio { padding: 48px 0; text-align: center; }
+    .vazio p { margin-bottom: 16px; }
+
+    /* Sobre */
+    .sobre { padding: 56px var(--margem); background: var(--claro); }
+    .sobre-conteudo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px 64px; max-width: 1472px; margin: 0 auto; }
+    .sobre h2 { margin-bottom: 12px; font-size: 32px; line-height: 1.1; }
+    .sobre p + p { margin-top: 12px; }
+    .sobre dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 40px; }
+    .sobre dt { margin-bottom: 4px; font: 600 18px/1.3 "Space Grotesk", "Segoe UI", sans-serif; }
+    .sobre dd { font-size: 15px; color: var(--suave); }
+
+    footer { padding: 24px var(--margem); background: var(--azul); color: #fff; font-size: 14px; }
+
+    @media (max-width: 760px) {
+      h1 { font-size: 32px; }
+      .apresentacao { flex-wrap: wrap; gap: 16px; }
+      .foto { width: 88px; height: 88px; }
+      .sobre { padding-block: 40px; }
+      .sobre-conteudo { grid-template-columns: minmax(0, 1fr); }
+      .numeros { gap: 16px 24px; }
+      .numeros strong { font-size: 24px; }
+      main { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 24px; }
+      aside { position: static; }
+      .temas { display: flex; overflow-x: auto; margin-bottom: 16px; padding: 4px; scrollbar-width: none; }
+      .temas button { flex: none; width: auto; }
+      .niveis { display: flex; flex-wrap: wrap; }
+      .niveis label { padding: 8px 14px 8px 0; }
+      .barra input, .barra select { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="apresentacao">
+      <img class="foto" src="foto-instrutor.jpg" alt="Foto de Rodrigo Macedo" width="200" height="200">
+      <div>
+        <h1>Rodrigo Macedo</h1>
+        <p class="cargo">Instrutor GenAI | Especialista LLM | Developer</p>
+        <p class="links">
+          <a class="perfil" href="https://www.udemy.com/user/rodrigomacedo5/" target="_blank" rel="noopener">Ver perfil na Udemy</a>
+          <a href="#sobre">Sobre</a>
+          <a href="https://linkedin.com/in/rodrigomacedodev" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.youtube.com/@rodrigomacedo9555" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/rodrigocbmacedo" target="_blank" rel="noopener">Instagram</a>
+        </p>
+      </div>
+    </div>
+    <div class="numeros">
+      <div><strong>81.682</strong><span>alunos</span></div>
+      <div><strong>4,6</strong><span>nota do instrutor</span></div>
+      <div><strong>14.864</strong><span>avaliações</span></div>
+    </div>
+  </header>
+
+  <main>
+    <aside aria-label="Filtros">
+      <h2 id="rotulo-tema">Tema</h2>
+      <div class="temas" id="temas" role="group" aria-labelledby="rotulo-tema"></div>
+      <h2 id="rotulo-nivel">Nível</h2>
+      <div class="niveis" id="niveis" role="group" aria-labelledby="rotulo-nivel"></div>
+    </aside>
+
+    <section aria-label="Cursos">
+      <div class="barra">
+        <input type="search" id="busca" placeholder="Buscar curso ou ferramenta" aria-label="Buscar curso ou ferramenta">
+        <select id="ordem" aria-label="Ordenar cursos">
+          <option value="alunos">Mais alunos</option>
+          <option value="nota">Melhor nota</option>
+          <option value="publicado">Mais recentes</option>
+        </select>
+      </div>
+      <p class="contagem" id="contagem" role="status"></p>
+      <div class="cursos" id="lista-cursos"></div>
+      <div class="vazio" id="vazio" hidden>
+        <p>Nenhum curso encontrado com esses filtros.</p>
+        <button type="button" class="contorno" id="limpar">Limpar filtros</button>
+      </div>
+      <button type="button" class="contorno" id="mais">Mostrar mais cursos</button>
+    </section>
+  </main>
+
+  <section class="sobre" id="sobre">
+    <div class="sobre-conteudo">
+      <div>
+        <h2>Sobre</h2>
+        <p>Desenvolvedor e professor de IA generativa. Ensina programadores, profissionais de tecnologia e times de negócio a usar ferramentas de IA no trabalho, com aulas práticas baseadas em projetos.</p>
+        <p>Na Udemy desde 2015.</p>
+      </div>
+      <dl>
+        <div>
+          <dt>Claude e agentes de programação</dt>
+          <dd>Claude Code, Cowork, Cursor e desenvolvimento guiado por especificação (SDD)</dd>
+        </div>
+        <div>
+          <dt>Engenharia de IA generativa</dt>
+          <dd>Aplicações em Python com OpenAI, Gemini, Hugging Face, LangChain, LangGraph e MCP</dd>
+        </div>
+        <div>
+          <dt>Agentes e automação</dt>
+          <dd>CrewAI, LangGraph, LangChain e n8n</dd>
+        </div>
+        <div>
+          <dt>Modelos locais</dt>
+          <dd>Ollama, LM Studio e Hugging Face, com RAG e modelos multimodais</dd>
+        </div>
+        <div>
+          <dt>Análise de dados</dt>
+          <dd>NumPy, Pandas, Streamlit e bancos de dados</dd>
+        </div>
+        <div>
+          <dt>No-code e full-stack</dt>
+          <dd>Lovable, Supabase e n8n</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Rodrigo Macedo. Números da Udemy em 26/12/2026.</p>
+  </footer>
+
+  <script>
+    // Dados de cursos_udemy.json. "topicos" só é usado na busca.
+    const cursos = [
+      {"titulo": "Formação Claude Code 2027: Domine o Ecossistema Claude", "descricao": "O curso mais popular do catálogo. Percorre as ferramentas da Anthropic (Claude Desktop, Cowork, Artefatos, Skills e Claude Code) e usa um aplicativo real, feito em três versões, como fio condutor.", "categoria": "Programar com IA", "nivel": "Todos os níveis", "nota": 4.21, "alunos": 19914, "horas": 41.0, "publicado": "2025-11-19", "idioma": "pt", "imagem": "capas_udemy/01-formacao-claude-code-2027-domine-o-ecossistema-claude.jpg", "link": "https://www.udemy.com/course/formacao-desenvolvedor-ia-com-agentes-claude-code-e-codex/", "topicos": "Claude Code da instalação aos comandos, memória e integração com GitHub Um app completo: planejamento, editor de fotos, uso offline e backup Hooks, subagentes, equipes de agentes e execuções agendadas Skills próprias e prontas, além de servidores MCP Cowork para atas, artigos e organização, sem código Introdução ao Codex e a fluxos com LangGraph"},
+      {"titulo": "Formação Engenheiro de IA Generativa 2027: IA na Prática", "descricao": "A trilha mais ampla de IA generativa: começa em Python básico e chega a sistemas com vários agentes, incluindo como avaliar e proteger o que foi construído.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.47, "alunos": 14868, "horas": 65.5, "publicado": "2025-08-21", "idioma": "pt", "imagem": "capas_udemy/02-formacao-engenheiro-de-ia-generativa-2027-ia-na-pratica.jpg", "link": "https://www.udemy.com/course/formacao-engenheiro-de-ia-generativa-ia-na-pratica/", "topicos": "Python do primeiro programa a APIs e programação assíncrona Engenharia de prompts com saídas estruturadas Agentes criados do zero e com LangChain, LangGraph, CrewAI, Agno e LlamaIndex RAG, do chat com documentos às versões agênticas Testes e proteção com Langfuse, LangSmith e guardrails Comparação entre modelos de vários fornecedores"},
+      {"titulo": "Formação Automação com Inteligência Artificial 2027 com n8n", "descricao": "O maior curso de automação da lista. Vai dos conceitos do n8n até agentes que atendem no WhatsApp e no Telegram, com o n8n rodando na nuvem, no computador ou em servidor próprio.", "categoria": "Automação e no-code", "nivel": "Todos os níveis", "nota": 4.64, "alunos": 18232, "horas": 77.5, "publicado": "2025-06-17", "idioma": "pt", "imagem": "capas_udemy/03-formacao-automacao-com-inteligencia-artificial-2027-com-n8n.jpg", "link": "https://www.udemy.com/course/automacao-e-criacao-de-agentes-de-ia-com-n8n-n8n-completo/", "topicos": "Nós, gatilhos, condições e subfluxos reutilizáveis Instalação local e em servidor VPS Integração com OpenAI e DeepSeek para texto, imagem e áudio Agentes ligados a Supabase, Postgres, Airtable e NocoDB Busca em documentos (RAG) com Pinecone Extras: Make, Langflow, Typebot e Evolution API"},
+      {"titulo": "Crie Rápido Agentes de IA Do Zero ao Avançado - AI Agents", "descricao": "Apresenta lado a lado as principais ferramentas para criar agentes, para você comparar as abordagens e montar agentes com várias tarefas.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.48, "alunos": 10812, "horas": 48.0, "publicado": "2025-02-19", "idioma": "pt", "imagem": "capas_udemy/04-crie-rapido-agentes-de-ia-do-zero-ao-avancado-ai-agents.jpg", "link": "https://www.udemy.com/course/desenvolvimento-de-agentes-de-ia-do-zero-ao-avancado/", "topicos": "CrewAI: agentes, tarefas e execução coordenada LlamaIndex para ferramentas e dados LangChain e LangGraph para fluxos mais elaborados n8n para automações com pouco código Exportação e apresentação dos resultados"},
+      {"titulo": "Formação Claude Code, Codex e OpenClaw: Apps e Agentes 24/7", "descricao": "Reúne cinco cursos em um e compara os agentes de programação atuais. O foco é decidir qual usar em cada caso e colocar um deles no ar o tempo todo.", "categoria": "Programar com IA", "nivel": "Todos os níveis", "nota": 4.44, "alunos": 475, "horas": 12.0, "publicado": "2026-10-19", "idioma": "pt", "imagem": "capas_udemy/05-formacao-claude-code-codex-e-openclaw-apps-e-agentes-24-7.jpg", "link": "https://www.udemy.com/course/agent-harness-coding-agentes-ia/", "topicos": "App completo com Claude Code no Windows ou no Mac Desenvolvimento guiado por especificação (SDD), com testes OpenCode com modelos de vários fornecedores Jev para escolher o modelo certo por tarefa Landing page com Codex e assistente pessoal com as Dots OpenClaw em VPS, ligado ao WhatsApp, com cuidados de segurança"},
+      {"titulo": "Análise de Dados com Python e Pandas: do Zero ao Dashboard", "descricao": "Caminho completo de análise de dados, dos primeiros comandos em Python a um dashboard publicado. Quem já programa pode pular direto para o NumPy.", "categoria": "Python, dados e web", "nivel": "Todos os níveis", "nota": 4.61, "alunos": 2355, "horas": 28.5, "publicado": "2025-01-03", "idioma": "pt", "imagem": "capas_udemy/06-analise-de-dados-com-python-e-pandas-do-zero-ao-dashboard.jpg", "link": "https://www.udemy.com/course/analise-de-dados-com-python-e-pandas/", "topicos": "Limpeza e transformação com Pandas e NumPy Estatística descritiva e teste qui-quadrado Análise exploratória de um caso de cancelamento em telecom Gráficos com Matplotlib, Seaborn e Plotly, e mapas com Folium Dois projetos de dashboard em Streamlit Bancos SQLite, PostgreSQL e MongoDB"},
+      {"titulo": "Python Desenvolvedor 2026 Do Zero a Inteligência Artificial", "descricao": "O curso mais longo do catálogo. Cobre Python desde o início e segue para aplicações web, desktop e com IA.", "categoria": "Python, dados e web", "nivel": "Todos os níveis", "nota": 4.75, "alunos": 6675, "horas": 134.5, "publicado": "2024-07-22", "idioma": "pt", "imagem": "capas_udemy/07-python-desenvolvedor-2026-do-zero-a-inteligencia-artificial.jpg", "link": "https://www.udemy.com/course/python-desenvolvedor-do-zero-ao-avancado-projetos-praticos/", "topicos": "Sintaxe, funções e estruturas de dados Orientação a objetos e tratamento de erros Leitura e gravação de arquivos Web e APIs com Flask, FastAPI e Django Interfaces com Streamlit e Flet Bancos relacionais e testes automatizados"},
+      {"titulo": "Formação LLM Local: Ollama, LM Studio e Hugging Face", "descricao": "Ensina a rodar modelos de linguagem no próprio computador, sem pagar por uso e sem enviar dados para fora.", "categoria": "IA local", "nivel": "Todos os níveis", "nota": 4.62, "alunos": 638, "horas": 17.5, "publicado": "2026-07-02", "idioma": "pt", "imagem": "capas_udemy/08-formacao-llm-local-ollama-lm-studio-e-hugging-face.jpg", "link": "https://www.udemy.com/course/ollama-lm-studio-hugging-face-llm-local-ia/", "topicos": "Escolha do modelo conforme o hardware Ollama, dos comandos à criação de modelos personalizados LM Studio, com interface gráfica Hugging Face com Python RAG com seus próprios documentos Claude Code funcionando sobre o Ollama"},
+      {"titulo": "LangGraph: Crie Agentes de IA e Apps com LLMs", "descricao": "A melhor nota entre os cursos com mais de 100 avaliações. Mostra como organizar agentes em forma de grafo e acompanhar cada execução.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.83, "alunos": 1802, "horas": 27.5, "publicado": "2025-05-14", "idioma": "pt", "imagem": "capas_udemy/09-langgraph-crie-agentes-de-ia-e-apps-com-llms.jpg", "link": "https://www.udemy.com/course/langgraph-crie-agentes-de-ia-e-apps-com-llms/", "topicos": "Conceitos de agentes e de grafos Lógica condicional e uso de ferramentas externas Rastreamento e depuração com LangSmith Projeto final com vários modelos e geração de relatórios Interface web em Streamlit Bônus de fundamentos de Python"},
+      {"titulo": "Formação Desenvolvedor IA No Code: Lovable, n8n, Supabase", "descricao": "Mostra como criar um produto digital de ponta a ponta com pouco código: tela no Lovable, banco no Supabase e automações no n8n.", "categoria": "Automação e no-code", "nivel": "Todos os níveis", "nota": 4.6, "alunos": 2369, "horas": 23.0, "publicado": "2025-10-26", "idioma": "pt", "imagem": "capas_udemy/10-formacao-desenvolvedor-ia-no-code-lovable-n8n-supabase.jpg", "link": "https://www.udemy.com/course/formacao-desenvolvedor-ia-full-stack-lovable-n8n-supabase/", "topicos": "Interfaces e dashboards no Lovable Banco de dados, login e APIs no Supabase Fluxos agendados e integrações no n8n Agentes com RAG e travas de segurança Publicação e configuração de domínio"},
+      {"titulo": "Formación LLM Local: Ollama, LM Studio y Hugging Face", "descricao": "Versão em espanhol, mais curta, da formação de modelos locais.", "categoria": "IA local", "nivel": "Todos os níveis", "nota": 4.32, "alunos": 398, "horas": 5.0, "publicado": "2026-07-19", "idioma": "es", "imagem": "capas_udemy/11-formacion-llm-local-ollama-lm-studio-y-hugging-face.jpg", "link": "https://www.udemy.com/course/llm-local-ollama-lm-studio-hugging-face/", "topicos": "Escolha do modelo por faixa de hardware Ollama e modelos personalizados LM Studio e Hugging Face RAG com documentos próprios Uso do Claude Code sem custo de API"},
+      {"titulo": "Técnicas de Invasão com Kali Linux", "descricao": "Introdução prática a testes de invasão: coleta de informações, varredura de rede e exploração de aplicações de laboratório.", "categoria": "Segurança e infra", "nivel": "Iniciante", "nota": 4.8, "alunos": 3003, "horas": 20.0, "publicado": "2022-07-30", "idioma": "pt", "imagem": "capas_udemy/12-tecnicas-de-invasao-com-kali-linux.jpg", "link": "https://www.udemy.com/course/tecnicas-de-invasao-com-kali-linux/", "topicos": "Instalação do Kali Linux Coleta de informações de negócio e infraestrutura Varredura com Nmap e NetDiscover Testes em aplicações web com Burp Suite Análise de tráfego com Wireshark Três laboratórios completos"},
+      {"titulo": "Ollama: Lokale LLMs offline, privat und kostenlos nutzen", "descricao": "Versão em alemão do curso de Ollama: IA privada em um notebook comum.", "categoria": "IA local", "nivel": "Todos os níveis", "nota": 4.31, "alunos": 42, "horas": 3.0, "publicado": "2026-09-24", "idioma": "de", "imagem": "capas_udemy/13-ollama-lokale-llms-offline-privat-und-kostenlos-nutzen.jpg", "link": "https://www.udemy.com/course/ollama-lokale-llm-hugging-face-rag-python/", "topicos": "Modelos em notebook de 8 GB sem GPU Primeiro RAG com documentos próprios Pipelines do Hugging Face Modelos personalizados e respostas estruturadas"},
+      {"titulo": "OpenAI Dots: Agente de IA no ChatGPT que Trabalha por Você", "descricao": "Curso curto sobre o agente que a OpenAI pôs dentro do ChatGPT. Você monta quatro rotinas automáticas e define o que ele só pode fazer com a sua aprovação.", "categoria": "Automação e no-code", "nivel": "Iniciante", "nota": 4.84, "alunos": 209, "horas": 1.5, "publicado": "2026-10-01", "idioma": "pt", "imagem": "capas_udemy/14-openai-dots-agente-de-ia-no-chatgpt-que-trabalha-por-voce.jpg", "link": "https://www.udemy.com/course/openai-dots/", "topicos": "Resumo diário com e-mail e agenda Busca por e-mails e propostas esquecidos, com rascunhos Radar de mercado Assistente de conteúdo no seu estilo Regras de aprovação antes de enviar, comprar ou apagar"},
+      {"titulo": "Aprenda Python do Zero Criando 10 Projetos de IA Generativa", "descricao": "Ensina Python por meio de projetos com IA generativa: cinco pequenos e cinco completos.", "categoria": "Python, dados e web", "nivel": "Todos os níveis", "nota": 4.64, "alunos": 1226, "horas": 31.5, "publicado": "2025-07-14", "idioma": "pt", "imagem": "capas_udemy/15-aprenda-python-do-zero-criando-10-projetos-de-ia-generativa.jpg", "link": "https://www.udemy.com/course/aprenda-python-do-zero-criando-projetos-de-ia-generativa/", "topicos": "Fundamentos de Python e boas práticas APIs da OpenAI e da DeepSeek Hugging Face e LangChain Interfaces com Streamlit e Gradio Dez projetos para portfólio"},
+      {"titulo": "Crie com Claude: Sites 3D, Slides e Vídeos Profissionais", "descricao": "Produção visual com Claude Code: apresentações animadas, site 3D, vídeo promocional e séries de carrosséis.", "categoria": "Criação de conteúdo", "nivel": "Todos os níveis", "nota": 4.87, "alunos": 21, "horas": 3.0, "publicado": "2026-12-17", "idioma": "pt", "imagem": "capas_udemy/16-crie-com-claude-sites-3d-slides-e-videos-profissionais.jpg", "link": "https://www.udemy.com/course/crie-com-claude-sites-3d-slides-videos/", "topicos": "Skills reutilizáveis Site 3D publicado na Vercel Vídeo com Remotion em três formatos"},
+      {"titulo": "Spec Driven Development (SDD) com OpenSpec e OpenCode", "descricao": "Método para escrever a especificação antes do código e manter os agentes previsíveis, com OpenSpec e OpenCode.", "categoria": "Programar com IA", "nivel": "Todos os níveis", "nota": 3.8, "alunos": 142, "horas": 3.0, "publicado": "2026-10-26", "idioma": "pt", "imagem": "capas_udemy/17-spec-driven-development-sdd-com-openspec-e-opencode.jpg", "link": "https://www.udemy.com/course/spec-driven-development-openspec-opencode/", "topicos": "Ciclo propor, aplicar e arquivar Requisitos sem ambiguidade Troca de modelo sem trocar de método"},
+      {"titulo": "OpenCode: Agente de Código Grátis com IA Local", "descricao": "Agente de programação de código aberto, que pode rodar com modelos gratuitos no seu computador. O projeto é um app de desktop.", "categoria": "Programar com IA", "nivel": "Todos os níveis", "nota": 4.6, "alunos": 111, "horas": 2.5, "publicado": "2026-10-27", "idioma": "pt", "imagem": "capas_udemy/18-opencode-agente-de-codigo-gratis-com-ia-local.jpg", "link": "https://www.udemy.com/course/opencode-agente-de-codigo/", "topicos": "OpenCode com Ollama App em Electron Modos de planejamento e construção"},
+      {"titulo": "Spec Driven Development (SDD) na Prática com Claude Code", "descricao": "Aplica o desenvolvimento guiado por especificação em dois projetos, um em Python e outro em JavaScript, usando Claude Code.", "categoria": "Programar com IA", "nivel": "Todos os níveis", "nota": 4.57, "alunos": 335, "horas": 2.5, "publicado": "2026-08-21", "idioma": "pt", "imagem": "capas_udemy/19-spec-driven-development-sdd-na-pratica-com-claude-code.jpg", "link": "https://www.udemy.com/course/spec-driven-development-sdd-na-pratica-com-claude-code/", "topicos": "Critérios de aceite claros Da especificação à verificação Subagentes e modo de planejamento"},
+      {"titulo": "Langchain: Crie Agentes de IA e Apps com LLMs e LlamaIndex", "descricao": "Curso extenso sobre LangChain e ferramentas próximas para criar chatbots e agentes com memória e consulta a documentos.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.68, "alunos": 2754, "horas": 37.0, "publicado": "2025-01-16", "idioma": "pt", "imagem": "capas_udemy/20-langchain-crie-agentes-de-ia-e-apps-com-llms-e-llamaindex.jpg", "link": "https://www.udemy.com/course/langchain-desenvolva-agentes-e-aplicacoes-ia-com-llms/", "topicos": "Chamada de funções Memória e leitura de saídas Imagem, áudio e RAG"},
+      {"titulo": "Crie Agentes de IA no WhatsApp com N8N e Evolution API", "descricao": "Coloca agentes para atender no WhatsApp e no Telegram usando n8n e Evolution API, da instalação aos testes.", "categoria": "Automação e no-code", "nivel": "Todos os níveis", "nota": 4.66, "alunos": 2131, "horas": 13.5, "publicado": "2025-06-27", "idioma": "pt", "imagem": "capas_udemy/21-crie-agentes-de-ia-no-whatsapp-com-n8n-e-evolution-api.jpg", "link": "https://www.udemy.com/course/n8n-automacao-facil-e-rapida-de-whatsapp-e-telegram-com-n8n/", "topicos": "n8n local e em VPS Redis e Easypanel Agente de WhatsApp sem código"},
+      {"titulo": "IA Generativa e Cibersegurança: Riscos, Ataques e Defesa", "descricao": "Visão geral de como a IA mudou ataques e defesas digitais, com foco em riscos e governança.", "categoria": "Segurança e infra", "nivel": "Intermediário", "nota": 4.37, "alunos": 258, "horas": 3.0, "publicado": "2026-02-17", "idioma": "pt", "imagem": "capas_udemy/22-ia-generativa-e-ciberseguranca-riscos-ataques-e-defesa.jpg", "link": "https://www.udemy.com/course/ia-generativa-e-ciberseguranca-riscos-ataques-e-defesa/", "topicos": "Engenharia social e prompt injection Detecção de anomalias Uso seguro de IA"},
+      {"titulo": "CrewAI: Crie Multi-Agentes de IA Do Zero ao Avançado", "descricao": "Criação de sistemas com vários agentes no CrewAI, configurados por arquivos YAML e publicados como API.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.28, "alunos": 1512, "horas": 11.0, "publicado": "2025-04-14", "idioma": "pt", "imagem": "capas_udemy/23-crewai-crie-multi-agentes-de-ia-do-zero-ao-avancado.jpg", "link": "https://www.udemy.com/course/crewai-crie-sistemas-multi-agents-do-zero-ao-avancado/", "topicos": "Arquiteturas multiagentes Ferramentas personalizadas Publicação no CrewAI Enterprise"},
+      {"titulo": "Aprenda Rápido Automação e Vibe Coding com n8n e Lovable", "descricao": "Combina telas feitas no Lovable com automações no n8n em quatro projetos completos.", "categoria": "Automação e no-code", "nivel": "Todos os níveis", "nota": 4.51, "alunos": 1036, "horas": 8.0, "publicado": "2025-07-17", "idioma": "pt", "imagem": "capas_udemy/24-aprenda-rapido-automacao-e-vibe-coding-com-n8n-e-lovable.jpg", "link": "https://www.udemy.com/course/aprenda-rapido-automacao-e-vibe-coding-com-n8n-e-lovable/", "topicos": "Interfaces no Lovable Fluxos locais e em nuvem Conexão com a OpenAI"},
+      {"titulo": "Domine a Programação com IA. Cursor AI do Zero", "descricao": "Uso do editor Cursor para programar com ajuda de IA, em sete projetos práticos.", "categoria": "Programar com IA", "nivel": "Todos os níveis", "nota": 4.48, "alunos": 1821, "horas": 6.0, "publicado": "2025-03-31", "idioma": "pt", "imagem": "capas_udemy/25-domine-a-programacao-com-ia-cursor-ai-do-zero.jpg", "link": "https://www.udemy.com/course/dominando-cursor-ai-chat-agents-mcp-llm/", "topicos": "Modos de chat e agente Modelos de linguagem no fluxo de trabalho Uso responsável"},
+      {"titulo": "Ollama: Run Local LLMs Offline and Privately for Free", "descricao": "Versão em inglês do curso de Ollama para notebooks comuns.", "categoria": "IA local", "nivel": "Todos os níveis", "nota": 3.67, "alunos": 195, "horas": 2.5, "publicado": "2026-09-10", "idioma": "en", "imagem": "capas_udemy/26-ollama-run-local-llms-offline-and-privately-for-free.jpg", "link": "https://www.udemy.com/course/ollama-local-llm-hugging-face-rag-python/", "topicos": "IA local sem GPU RAG com documentos próprios Modelos personalizados"},
+      {"titulo": "IA Generativa para Analistas de SOC: Do Alerta ao Relatório", "descricao": "IA no dia a dia de um centro de operações de segurança, mantendo o analista responsável pela decisão.", "categoria": "Segurança e infra", "nivel": "Intermediário", "nota": 4.19, "alunos": 70, "horas": 2.5, "publicado": "2026-08-23", "idioma": "pt", "imagem": "capas_udemy/27-ia-generativa-para-analistas-de-soc-do-alerta-ao-relatorio.jpg", "link": "https://www.udemy.com/course/ia-generativa-chatgpt-para-analistas-de-soc/", "topicos": "Triagem de alertas e leitura de logs Roteiros de resposta e consultas Relatórios e MITRE ATT&CK"},
+      {"titulo": "Python do Zero à Automação com N8N", "descricao": "Automatiza tarefas repetitivas com Python e termina integrando plataformas no n8n.", "categoria": "Python, dados e web", "nivel": "Todos os níveis", "nota": 4.61, "alunos": 2610, "horas": 30.5, "publicado": "2025-02-28", "idioma": "pt", "imagem": "capas_udemy/28-python-do-zero-a-automacao-com-n8n.jpg", "link": "https://www.udemy.com/course/python-do-zero-a-automacao-com-n8n/", "topicos": "Planilhas, PDFs e e-mails Assistente de voz Reconhecimento facial e de mãos"},
+      {"titulo": "Desenvolvimento Web com Flask", "descricao": "Curso robusto de Flask para sites e APIs.", "categoria": "Python, dados e web", "nivel": "Iniciante", "nota": 4.59, "alunos": 2899, "horas": 48.5, "publicado": "2022-04-15", "idioma": "pt", "imagem": "capas_udemy/29-desenvolvimento-web-com-flask.jpg", "link": "https://www.udemy.com/course/desenvolvimento-web-com-flask/", "topicos": "Rotas, modelos de página e formulários Autenticação APIs documentadas e banco de dados"},
+      {"titulo": "MCP & FastMCP: Do Zero a 3 Projetos. Integração com Cursor", "descricao": "Explica o protocolo MCP, que liga a IA a ferramentas externas, com três projetos.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.11, "alunos": 1291, "horas": 7.5, "publicado": "2025-03-28", "idioma": "pt", "imagem": "capas_udemy/30-mcp-fastmcp-do-zero-a-3-projetos-integracao-com-cursor.jpg", "link": "https://www.udemy.com/course/mcp-rapido-e-pratico-tudo-que-voce-precisa-saber-em-1-dia/", "topicos": "Servidores com FastMCP Clientes em Python Integração com o Cursor"},
+      {"titulo": "Dominando o DeepSeek: Integração de IA, App Web e Deploy", "descricao": "Uso do modelo DeepSeek na nuvem e no computador, até um aplicativo publicado. Está entre as notas mais altas do catálogo.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.9, "alunos": 814, "horas": 11.5, "publicado": "2025-02-01", "idioma": "pt", "imagem": "capas_udemy/31-dominando-o-deepseek-integracao-de-ia-app-web-e-deploy.jpg", "link": "https://www.udemy.com/course/dominando-o-deepseek/", "topicos": "Execução local com Ollama e LM Studio App em Streamlit API com FastAPI e n8n"},
+      {"titulo": "Inteligência Artifical Aplicada em Python", "descricao": "Aplicações de visão computacional e linguagem natural em Python.", "categoria": "Python, dados e web", "nivel": "Todos os níveis", "nota": 4.79, "alunos": 741, "horas": 20.0, "publicado": "2024-09-05", "idioma": "pt", "imagem": "capas_udemy/32-inteligencia-artifical-aplicada-em-python.jpg", "link": "https://www.udemy.com/course/python-ia-aplicacoes-em-visao-computacional/", "topicos": "Rastreamento de mãos e rosto Detecção de sonolência Hugging Face com Gradio"},
+      {"titulo": "LlamaIndex : Crie Agentes de IA e Apps com LLMs", "descricao": "Criação de chatbots e agentes com LlamaIndex, incluindo consultas a dados e bancos.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.47, "alunos": 202, "horas": 12.0, "publicado": "2025-04-27", "idioma": "pt", "imagem": "capas_udemy/33-llamaindex-crie-agentes-de-ia-e-apps-com-llms.jpg", "link": "https://www.udemy.com/course/llamaindex-crie-agentes-de-ia-e-apps-com-llms/", "topicos": "RAG Chatbot em Gradio Análise de dados por perguntas"},
+      {"titulo": "Ollama : Exécutez des LLM en local, hors ligne et gratuit", "descricao": "Versão em francês do curso de Ollama.", "categoria": "IA local", "nivel": "Todos os níveis", "nota": 5.0, "alunos": 13, "horas": 3.0, "publicado": "2026-09-25", "idioma": "fr", "imagem": "capas_udemy/34-ollama-executez-des-llm-en-local-hors-ligne-et-gratuit.jpg", "link": "https://www.udemy.com/course/ollama-llm-local-hugging-face-rag-python/", "topicos": "IA local sem GPU RAG com documentos próprios Hugging Face com Python"},
+      {"titulo": "Gemini Prático - Crie Apps, Vídeos com Veo 3 e Gemini CLI", "descricao": "Tour pelas ferramentas do Google Gemini para criar aplicativos, imagens e vídeos.", "categoria": "Criação de conteúdo", "nivel": "Todos os níveis", "nota": 4.4, "alunos": 1417, "horas": 5.0, "publicado": "2025-05-27", "idioma": "pt", "imagem": "capas_udemy/35-gemini-pratico-crie-apps-videos-com-veo-3-e-gemini-cli.jpg", "link": "https://www.udemy.com/course/gemini-pratico-crie-apps-jogos-videos-com-canvas-e-veo-3/", "topicos": "Apps e jogos no Canvas Vídeos com Veo 3 e Flow Gemini no terminal"},
+      {"titulo": "n8n Rápido e Prático para Automação na Produção de Vídeos", "descricao": "Automação da produção de vídeos com n8n e geradores de mídia por IA.", "categoria": "Criação de conteúdo", "nivel": "Todos os níveis", "nota": 4.42, "alunos": 575, "horas": 5.0, "publicado": "2025-11-13", "idioma": "pt", "imagem": "capas_udemy/36-n8n-rapido-e-pratico-para-automacao-na-producao-de-videos.jpg", "link": "https://www.udemy.com/course/n8n-rapido-e-pratico/", "topicos": "n8n em VPS e com Docker Fal AI e Sora 2 Tratamento de dados em JSON"},
+      {"titulo": "Codex: Programação Assistida por IA do Zero ao Avançado", "descricao": "Codex, da OpenAI, em todas as versões: nuvem, desktop, celular, VS Code e terminal.", "categoria": "Programar com IA", "nivel": "Todos os níveis", "nota": 4.39, "alunos": 355, "horas": 4.0, "publicado": "2026-06-16", "idioma": "pt", "imagem": "capas_udemy/37-codex-programacao-assistida-por-ia-do-zero-ao-avancado.jpg", "link": "https://www.udemy.com/course/codex-programacao-assistida-por-ia/", "topicos": "Comandos principais Escolha do plano Projeto web real"},
+      {"titulo": "Desenvolvendo Dashboards no Python com Streamlit e Dash", "descricao": "Dashboards em Python com duas bibliotecas, Streamlit e Dash, até a publicação.", "categoria": "Python, dados e web", "nivel": "Todos os níveis", "nota": 4.68, "alunos": 1761, "horas": 25.5, "publicado": "2023-07-09", "idioma": "pt", "imagem": "capas_udemy/38-desenvolvendo-dashboards-no-python-com-streamlit-e-dash.jpg", "link": "https://www.udemy.com/course/desenvolvendo-dashboards-em-python/", "topicos": "Coleta e limpeza de dados Gráficos variados Publicação no Streamlit"},
+      {"titulo": "Governança de IA Generativa nas Organizações", "descricao": "Governança de IA para empresas: papéis, políticas, leis e documentação.", "categoria": "Negócios e gestão", "nivel": "Todos os níveis", "nota": 4.73, "alunos": 148, "horas": 2.5, "publicado": "2026-01-08", "idioma": "pt", "imagem": "capas_udemy/39-governanca-de-ia-generativa-nas-organizacoes.jpg", "link": "https://www.udemy.com/course/governanca-de-ia-generativa-nas-organizacoes/", "topicos": "Lei europeia de IA e gestão por risco Comitê e responsáveis Política e registro de modelos"},
+      {"titulo": "Governança de Dados: Fundamentos e Práticas", "descricao": "Fundamentos de governança de dados com base no DAMA-DMBOK.", "categoria": "Negócios e gestão", "nivel": "Todos os níveis", "nota": 4.38, "alunos": 337, "horas": 3.0, "publicado": "2026-01-16", "idioma": "pt", "imagem": "capas_udemy/40-governanca-de-dados-fundamentos-e-praticas.jpg", "link": "https://www.udemy.com/course/governanca-de-dados-fundamentos-e-praticas/", "topicos": "Papéis e escritório de dados Qualidade e conformidade Metadados"},
+      {"titulo": "Jev (TypeSafe): O Modelo de Decisão para seus LLMs", "descricao": "Curso de uma hora sobre um modelo que toma decisões estruturadas e complementa os LLMs.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.81, "alunos": 28, "horas": 1.0, "publicado": "2026-09-24", "idioma": "pt", "imagem": "capas_udemy/41-jev-typesafe-o-modelo-de-decisao-para-seus-llms.jpg", "link": "https://www.udemy.com/course/jev-typesafe-o-modelo-de-decisao-para-seus-llms/", "topicos": "Roteador de modelos Extração verificada de contratos Corretor automático"},
+      {"titulo": "Dominando o Vertex AI: Machine Learning, RAG e Vertex Studio", "descricao": "Plataforma de IA do Google Cloud: modelos preditivos, busca em documentos e aplicativos.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.33, "alunos": 136, "horas": 3.0, "publicado": "2025-11-23", "idioma": "pt", "imagem": "capas_udemy/42-dominando-o-vertex-ai-machine-learning-rag-e-vertex-studio.jpg", "link": "https://www.udemy.com/course/dominando-o-vertex-ai/", "topicos": "Regressão, classificação e séries temporais RAG e busca vetorial Vertex AI Studio"},
+      {"titulo": "Flask Bootcamp - Crie Aplicações do Zero com o Flask", "descricao": "Várias aplicações em Flask com login, formulários e banco de dados, publicadas no Render.", "categoria": "Python, dados e web", "nivel": "Todos os níveis", "nota": 4.53, "alunos": 538, "horas": 17.0, "publicado": "2023-04-12", "idioma": "pt", "imagem": "capas_udemy/43-flask-bootcamp-crie-aplicacoes-do-zero-com-o-flask.jpg", "link": "https://www.udemy.com/course/flask-bootcamp-crie-aplicacoes-do-zero-com-o-flask/", "topicos": "Autenticação e controle de acesso Validação de formulários SQLAlchemy"},
+      {"titulo": "Fala a Minha Língua: Negociação Entre Áreas com IA", "descricao": "Treino de comunicação entre TI, marketing, RH e dados, com simulações conduzidas por IA.", "categoria": "Negócios e gestão", "nivel": "Todos os níveis", "nota": 5.0, "alunos": 23, "horas": 2.0, "publicado": "2026-08-14", "idioma": "pt", "imagem": "capas_udemy/44-fala-a-minha-lingua-negociacao-entre-areas-com-ia.jpg", "link": "https://www.udemy.com/course/fala-a-minha-lingua-negociacao-entre-areas-com-ia/", "topicos": "Tradução de jargão técnico Negociação sob tensão Resposta a objeções"},
+      {"titulo": "Responsible AI&AI Ethics: IA Ética para Negócios e Sociedade", "descricao": "Princípios de IA responsável e como transformá-los em diretrizes internas.", "categoria": "Negócios e gestão", "nivel": "Todos os níveis", "nota": 4.63, "alunos": 54, "horas": 3.5, "publicado": "2026-02-11", "idioma": "pt", "imagem": "capas_udemy/45-responsible-ai-ai-ethics-ia-etica-para-negocios-e-sociedade.jpg", "link": "https://www.udemy.com/course/responsible-ai-e-ai-ethics-ia-etica-para-negocios-e-sociedade/", "topicos": "Riscos e vulnerabilidades Diretrizes de governança Monitoramento contínuo"},
+      {"titulo": "OpenClaw: Utilize o Agente de IA com Skills no Telegram", "descricao": "Instala o agente OpenClaw em um servidor e o conecta ao Telegram.", "categoria": "Automação e no-code", "nivel": "Todos os níveis", "nota": 4.13, "alunos": 299, "horas": 2.0, "publicado": "2026-01-27", "idioma": "pt", "imagem": "capas_udemy/46-openclaw-utilize-o-agente-de-ia-com-skills-no-telegram.jpg", "link": "https://www.udemy.com/course/clawdbot-configure-seu-agente-de-ia-gratis-em-1-hora/", "topicos": "Instalação em VPS Uso no terminal Skills variadas"},
+      {"titulo": "Gestão de Força de Trabalho Híbrida: Humanos e Agentes de IA", "descricao": "Como dividir trabalho entre pessoas e agentes de IA, com papéis e indicadores.", "categoria": "Negócios e gestão", "nivel": "Todos os níveis", "nota": 4.64, "alunos": 225, "horas": 2.5, "publicado": "2026-03-27", "idioma": "pt", "imagem": "capas_udemy/47-gestao-de-forca-de-trabalho-hibrida-humanos-e-agentes-de-ia.jpg", "link": "https://www.udemy.com/course/gestao-de-forca-de-trabalho-hibrida-humanos-e-agentes-de-ia/", "topicos": "O que automatizar e o que manter humano Fluxos híbridos Indicadores de desempenho"},
+      {"titulo": "Segurança Digital na Prática: Proteja-se de Golpes", "descricao": "Proteção digital para o público geral: golpes, senhas e contas invadidas.", "categoria": "Segurança e infra", "nivel": "Todos os níveis", "nota": 4.56, "alunos": 13, "horas": 2.0, "publicado": "2026-10-06", "idioma": "pt", "imagem": "capas_udemy/48-seguranca-digital-na-pratica-proteja-se-de-golpes.jpg", "link": "https://www.udemy.com/course/seguranca-digital-na-pratica-proteja-se-de-golpes/", "topicos": "Phishing e sites falsos Gerenciador de senhas e MFA Wi-Fi público e VPN"},
+      {"titulo": "Datadog do Zero: Ache o Problema Antes do Cliente", "descricao": "Monitoramento de aplicações no Datadog, seguindo um incidente do alerta até a causa.", "categoria": "Segurança e infra", "nivel": "Todos os níveis", "nota": 4.7, "alunos": 48, "horas": 2.0, "publicado": "2026-11-26", "idioma": "pt", "imagem": "capas_udemy/49-datadog-do-zero-ache-o-problema-antes-do-cliente.jpg", "link": "https://www.udemy.com/course/datadog-do-zero-observabilidade-e-monitoramento/", "topicos": "Métricas, logs e rastros Alertas e tags Painéis para o time"},
+      {"titulo": "Kiro en la práctica: programa con IA guiada por specs", "descricao": "Em espanhol, sobre o Kiro, ambiente de programação com IA da AWS guiado por especificações.", "categoria": "Programar com IA", "nivel": "Todos os níveis", "nota": 4.38, "alunos": 20, "horas": 2.0, "publicado": "2026-12-08", "idioma": "es", "imagem": "capas_udemy/50-kiro-en-la-practica-programa-con-ia-guiada-por-specs.jpg", "link": "https://www.udemy.com/course/kiro-aws/", "topicos": "Requisitos em notação EARS Depuração em três passos Geração de testes"},
+      {"titulo": "Agentes de IA - Princípios e Fundamentos", "descricao": "Introdução conceitual e rápida aos agentes de IA.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 4.61, "alunos": 2062, "horas": 1.5, "publicado": "2025-02-24", "idioma": "pt", "imagem": "capas_udemy/51-agentes-de-ia-principios-e-fundamentos.jpg", "link": "https://www.udemy.com/course/agentes-de-ia/", "topicos": "O que são e como funcionam Arquitetura Casos e ferramentas"},
+      {"titulo": "Desenvolvedor Go (Golang) - Aprenda a partir do Zero", "descricao": "Linguagem Go do básico a APIs com banco de dados.", "categoria": "Python, dados e web", "nivel": "Todos os níveis", "nota": 4.54, "alunos": 921, "horas": 11.5, "publicado": "2025-03-12", "idioma": "pt", "imagem": "capas_udemy/52-desenvolvedor-go-golang-aprenda-a-partir-do-zero.jpg", "link": "https://www.udemy.com/course/go-golang-desenvolvedor-do-zero-ao-avancado/", "topicos": "Funções e pacotes APIs REST Concorrência com goroutines"},
+      {"titulo": "Guia Prático do Nômade Digital: Trabalho e Viagens", "descricao": "Guia para trabalhar a distância viajando, de custos a busca de trabalho.", "categoria": "Negócios e gestão", "nivel": "Todos os níveis", "nota": 5.0, "alunos": 34, "horas": 3.5, "publicado": "2025-12-23", "idioma": "pt", "imagem": "capas_udemy/53-guia-pratico-do-nomade-digital-trabalho-e-viagens.jpg", "link": "https://www.udemy.com/course/guia-pratico-do-nomade-digital-trabalho-e-viagens/", "topicos": "Planejamento financeiro Carreira freelancer Equipamentos e destinos"},
+      {"titulo": "MCP Rápido y Práctico: Todo lo que Necesitas Saber en 1 Día", "descricao": "Versão curta e em espanhol do curso de MCP.", "categoria": "Agentes e LLMs", "nivel": "Todos os níveis", "nota": 5.0, "alunos": 11, "horas": 1.5, "publicado": "2025-07-09", "idioma": "es", "imagem": "capas_udemy/54-mcp-rapido-y-practico-todo-lo-que-necesitas-saber-en-1-dia.jpg", "link": "https://www.udemy.com/course/mcp-rapido/", "topicos": "Estrutura do protocolo Servidores com FastMCP Cliente em Python"},
+      {"titulo": "Kestra e Python Rápido - Automação na Prática", "descricao": "Automação de fluxos com Kestra e Python, em ambiente Docker.", "categoria": "Automação e no-code", "nivel": "Intermediário", "nota": 4.5, "alunos": 107, "horas": 2.5, "publicado": "2025-08-14", "idioma": "pt", "imagem": "capas_udemy/55-kestra-e-python-rapido-automacao-na-pratica.jpg", "link": "https://www.udemy.com/course/kestra-e-python-rapido-automacao-na-pratica/", "topicos": "Fluxos em YAML APIs externas Agendamento com CRON"},
+      {"titulo": "IA Generativa para Negócios e Líderes Executivos", "descricao": "IA generativa para quem decide: onde aplicar, qual modelo escolher e quais riscos considerar.", "categoria": "Negócios e gestão", "nivel": "Todos os níveis", "nota": 4.34, "alunos": 154, "horas": 3.5, "publicado": "2025-12-04", "idioma": "pt", "imagem": "capas_udemy/56-ia-generativa-para-negocios-e-lideres-executivos.jpg", "link": "https://www.udemy.com/course/ia-generativa-para-negocios-e-lideres-executivos/", "topicos": "Oportunidades na empresa Apoio à decisão Noções de RAG e agentes"}
+    ];
+
+    const POR_PAGINA = 12;
+    const inicial = () => ({ tema: "Todos", niveis: new Set(), busca: "", ordem: "alunos", limite: POR_PAGINA });
+    let estado = inicial();
+
+    const $ = id => document.getElementById(id);
+    const normalizar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    cursos.forEach(c => { c.indice = normalizar([c.titulo, c.categoria, c.descricao, c.topicos].join(" ")); });
+
+    function el(tag, classe, texto) {
+      const e = document.createElement(tag);
+      if (classe) e.className = classe;
+      if (texto !== undefined) e.textContent = texto;
+      return e;
+    }
+
+    function criarCard(c) {
+      const card = el("a", "curso");
+      card.href = c.link;
+      card.target = "_blank";
+      card.rel = "noopener";
+
+      const img = el("img");
+      img.loading = "lazy";
+      img.width = 750;
+      img.height = 422;
+      img.alt = "";
+      img.src = c.imagem;
+
+      const titulo = el("h3", "", c.titulo);
+      titulo.lang = c.idioma;
+      const nota = c.nota === null ? "Sem avaliações" : "★ " + c.nota.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const dados = `${nota} · ${c.alunos.toLocaleString("pt-BR")} alunos · ${c.horas.toLocaleString("pt-BR")} h`;
+      card.append(img, titulo, el("p", "resumo", c.descricao), el("p", "dados", dados));
+      return card;
+    }
+
+    const comparar = {
+      alunos: (a, b) => b.alunos - a.alunos,
+      nota: (a, b) => b.nota - a.nota || b.alunos - a.alunos,
+      publicado: (a, b) => b.publicado.localeCompare(a.publicado)
+    };
+
+    function desenhar() {
+      const termos = normalizar(estado.busca).split(/\s+/).filter(Boolean);
+      const achados = cursos.filter(c =>
+        (estado.tema === "Todos" || c.categoria === estado.tema) &&
+        (!estado.niveis.size || estado.niveis.has(c.nivel)) &&
+        termos.every(t => c.indice.includes(t))
+      ).sort(comparar[estado.ordem]);
+      const visiveis = achados.slice(0, estado.limite);
+
+      $("lista-cursos").replaceChildren(...visiveis.map(criarCard));
+      $("contagem").textContent = `Mostrando ${visiveis.length} de ${achados.length} ${achados.length === 1 ? "curso" : "cursos"}`;
+      $("vazio").hidden = achados.length > 0;
+      $("mais").hidden = visiveis.length === achados.length;
+      $("temas").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tema === estado.tema)));
+    }
+
+    function mudar(parte) {
+      Object.assign(estado, { limite: POR_PAGINA }, parte);
+      desenhar();
+    }
+
+    ["Todos", ...new Set([...cursos].sort(comparar.alunos).map(c => c.categoria))].forEach(tema => {
+      const b = el("button", "", tema);
+      b.type = "button";
+      b.dataset.tema = tema;
+      b.append(el("span", "", tema === "Todos" ? cursos.length : cursos.filter(c => c.categoria === tema).length));
+      b.addEventListener("click", () => mudar({ tema }));
+      $("temas").append(b);
+    });
+
+    ["Todos os níveis", "Iniciante", "Intermediário", "Avançado"].filter(n => cursos.some(c => c.nivel === n)).forEach(nivel => {
+      const rotulo = el("label");
+      const caixa = el("input");
+      caixa.type = "checkbox";
+      caixa.addEventListener("change", () => {
+        estado.niveis[caixa.checked ? "add" : "delete"](nivel);
+        mudar();
+      });
+      rotulo.append(caixa, nivel);
+      $("niveis").append(rotulo);
+    });
+
+    $("busca").addEventListener("input", e => mudar({ busca: e.target.value }));
+    $("ordem").addEventListener("change", e => mudar({ ordem: e.target.value }));
+    $("mais").addEventListener("click", () => {
+      const primeiroNovo = $("lista-cursos").children.length;
+      estado.limite += POR_PAGINA;
+      desenhar();
+      $("lista-cursos").children[primeiroNovo].focus();
+    });
+    $("limpar").addEventListener("click", () => {
+      estado = { ...inicial(), ordem: estado.ordem };
+      $("busca").value = "";
+      $("niveis").querySelectorAll("input").forEach(i => { i.checked = false; });
+      desenhar();
+      $("busca").focus();
+    });
+
+    desenhar();
+  </script>
+</body>
+</html>

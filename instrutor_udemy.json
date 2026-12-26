@@ -1,0 +1,64 @@
+{
+  "fonte": "https://www.udemy.com/user/rodrigomacedo5/",
+  "coletado_em": "2026-12-26",
+  "instrutor": {
+    "id": 11488238,
+    "nome": "Rodrigo Macedo",
+    "titulo_profissional": "Instrutor GenAI | Especialista LLM | Developer",
+    "foto": {
+      "url": "https://img-c.udemycdn.com/user/200_H/11488238_7b17_6.jpg",
+      "url_100x100": "https://img-c.udemycdn.com/user/100x100/11488238_7b17_6.jpg",
+      "url_50x50": "https://img-c.udemycdn.com/user/50x50/11488238_7b17_6.jpg"
+    },
+    "descricao": "Desenvolvedor e professor de IA generativa. Ensina programadores, profissionais de tecnologia e times de negócio a usar ferramentas de IA no trabalho, com aulas práticas baseadas em projetos.",
+    "areas_de_ensino": [
+      {
+        "area": "Claude e agentes de programação",
+        "detalhe": "Claude Code, Cowork, Cursor e desenvolvimento guiado por especificação (SDD)"
+      },
+      {
+        "area": "Engenharia de IA generativa",
+        "detalhe": "Aplicações em Python com OpenAI, Gemini, Hugging Face, LangChain, LangGraph e MCP"
+      },
+      {
+        "area": "Agentes e automação",
+        "detalhe": "CrewAI, LangGraph, LangChain e n8n"
+      },
+      {
+        "area": "Modelos locais",
+        "detalhe": "Ollama, LM Studio e Hugging Face, com RAG e modelos multimodais"
+      },
+      {
+        "area": "Análise de dados",
+        "detalhe": "NumPy, Pandas, Streamlit e bancos de dados"
+      },
+      {
+        "area": "No-code e full-stack",
+        "detalhe": "Lovable, Supabase e n8n"
+      }
+    ],
+    "habilidades": [
+      "Claude",
+      "Claude Code",
+      "Artificial Intelligence",
+      "Agents AI",
+      "LLM",
+      "Python"
+    ],
+    "redes_sociais": {
+      "instagram": "https://www.instagram.com/rodrigocbmacedo",
+      "linkedin": "https://linkedin.com/in/rodrigomacedodev",
+      "youtube": "https://www.youtube.com/@rodrigomacedo9555",
+      "site": "https://rcbmdev.github.io/Cursos_portfolio/",
+      "twitter": null,
+      "facebook": null
+    },
+    "estatisticas": {
+      "alunos": 81682,
+      "nota_media": 4.58,
+      "avaliacoes": 14864,
+      "cursos_listados": 56
+    },
+    "na_udemy_desde": "2015-03-07"
+  }
+}

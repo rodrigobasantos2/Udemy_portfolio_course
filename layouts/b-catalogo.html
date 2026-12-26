@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opção B: Catálogo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#fff;color:#0c1020;font:16px/1.5 Inter,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:auto}
+:root{--g:max(4vw,16px)}h1,h2,h3,strong{font-family:"Space Grotesk","Segoe UI",sans-serif}
+header{background:#1240e0;color:#fff;padding:36px var(--g);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px}
+h1{font-size:44px;line-height:1.05;margin-bottom:8px}
+.kpi{display:flex;flex-wrap:wrap;gap:16px 40px}.kpi strong{display:block;font-size:28px;line-height:1.2}.kpi span{font-size:14px}
+main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:32px var(--g) 56px}
+aside{align-self:start;position:sticky;top:24px}
+aside h2{font-size:16px;margin:0 0 8px}aside h2~h2{margin-top:26px}
+button,input,select{font:inherit;color:inherit}
+aside button{display:flex;justify-content:space-between;width:100%;min-height:40px;align-items:center;background:none;border:0;border-radius:6px;padding:0 12px;text-align:left;cursor:pointer}
+aside button[aria-pressed=true]{background:#1240e0;color:#fff;font-weight:600}
+aside label{display:flex;gap:10px;padding:6px 12px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+input[type=search]{flex:1 1 260px}input[type=search],select{height:46px;border:1px solid #8b93ab;border-radius:6px;padding:0 14px;background:#fff}
+.qt{font-size:14px;color:#4c546b;margin-bottom:16px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px}
+.gr a{display:flex;flex-direction:column}.gr img{border-radius:6px}
+.gr h3{font-size:17px;line-height:1.3;margin:12px 0 6px}
+.gr p{font-size:14px;color:#4c546b}.gr .r{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px}
+.gr .n{color:#0c1020;font-weight:500;margin-top:auto}
+.mais{display:block;margin:36px auto 0;height:48px;padding:0 28px;border:2px solid #1240e0;color:#1240e0;background:#fff;border-radius:6px;font-weight:600}
+footer{background:#eef2ff;padding:24px var(--g);font-size:14px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:20px}aside{position:static}#t{display:flex;overflow-x:auto}#t button{width:auto;flex:none;gap:8px}.nv{display:none}}
+</style></head><body><div id="app"></div><footer>© 2026 Rodrigo Macedo</footer>
+<script src="comum.js"></script><script>
+carregar(d=>{const nv=[...new Set(d.cursos.map(c=>c.nivel))];app.innerHTML=`<header><div><h1>Rodrigo Macedo</h1><p>${d.total_cursos} cursos de IA, programação e automação na Udemy</p></div>
+<div class="kpi"><div><strong>${num(d.instrutor.alunos)}</strong><span>alunos</span></div><div><strong>${dec(d.instrutor.nota)}</strong><span>nota do instrutor</span></div><div><strong>${num(d.instrutor.avaliacoes)}</strong><span>avaliações</span></div></div></header>
+<main><aside><h2>Tema</h2><div id="t"><button aria-pressed="true">Todos<span>${d.total_cursos}</span></button>${d.temas.map(t=>`<button aria-pressed="false">${esc(t.nome)}<span>${t.cursos.length}</span></button>`).join("")}</div>
+<div class="nv"><h2 style="margin-top:26px">Nível</h2>${nv.map(n=>`<label><input type="checkbox">${esc(n)}</label>`).join("")}</div></aside>
+<div><div class="bar"><input type="search" placeholder="Buscar curso ou ferramenta" aria-label="Buscar"><select aria-label="Ordenar"><option>Mais alunos</option><option>Melhor nota</option><option>Mais recentes</option></select></div>
+<p class="qt">Mostrando 12 de ${d.total_cursos} cursos</p>
+<div class="gr">${d.cursos.slice(0,12).map(c=>link(c,`${capa(c)}<h3>${esc(c.titulo)}</h3><p class="r">${esc(c.resumo)}</p><p class="n">★ ${dec(c.nota)} · ${num(c.alunos)} alunos · ${horas(c.duracao_horas)}</p>`)).join("")}</div><button class="mais">Mostrar mais cursos</button></div></main>`});
+</script></body></html>

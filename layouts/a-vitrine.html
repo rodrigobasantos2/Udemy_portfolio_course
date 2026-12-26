@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opção A: Vitrine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#111014;color:#f4f2f7;font:16px/1.5 Sora,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:auto}
+:root{--g:max(5vw,16px)}
+header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;padding:24px var(--g)}
+nav{display:flex;gap:28px}header b{font-size:18px}
+.hero{position:relative;min-height:640px;display:flex;align-items:flex-end;padding:120px var(--g) 56px}
+.hero>img{position:absolute;inset:0 0 0 auto;width:78%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111014 24%,#1110148c 52%,transparent 75%),linear-gradient(0deg,#111014,transparent 35%)}
+.hero>div{position:relative;z-index:1;max-width:600px}
+h1{font-size:clamp(34px,4vw,54px);line-height:1.08;margin-bottom:14px}
+.hero p{color:#d3cfdb;margin-bottom:22px}
+.dest{border-top:1px solid #ffffff38;padding-top:18px}.dest h2{font-size:22px;margin:2px 0 8px}
+.dest .m{margin:0 0 18px;font-size:14px}
+.bt{display:inline-block;background:#ff5b45;color:#1a0704;font-weight:700;padding:13px 24px;border-radius:8px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:28px var(--g);background:#1b1920}
+.kpi strong{display:block;font-size:32px;line-height:1.2}.kpi span{color:#b5afc0;font-size:14px}
+section{padding:36px 0 0 var(--g)}section h2{font-size:22px;margin-bottom:14px}section h2 span{color:#a39dae;font-weight:400;font-size:15px;margin-left:8px}
+.tr{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding-right:var(--g)}
+.tr a{flex:0 0 290px}.tr img{border-radius:8px}
+.tr h3{font-size:15px;line-height:1.35;margin:10px 0 4px}.tr p{font-size:13px;color:#b5afc0}
+footer{margin-top:56px;padding:28px var(--g);background:#1b1920;color:#b5afc0;font-size:14px}
+@media(max-width:700px){.kpi{grid-template-columns:1fr 1fr}.hero>img{width:100%;height:58%}.hero::after{background:linear-gradient(0deg,#111014 45%,transparent)}.tr a{flex-basis:230px}}
+</style></head><body>
+<header><b>Rodrigo Macedo</b><nav><a href="#cursos">Cursos</a><a href="#sobre">Sobre</a></nav></header>
+<main id="app"></main><footer>© 2026 Rodrigo Macedo</footer>
+<script src="comum.js"></script><script>
+carregar(d=>{const t=d.cursos[0];app.innerHTML=`<div class="hero">${capa(t)}<div>
+<h1>Cursos de IA, programação e automação</h1><p>${d.total_cursos} cursos de Rodrigo Macedo na Udemy.</p>
+<div class="dest"><h2>${esc(t.titulo)}</h2><p class="m">${esc(t.selo)} · ★ ${dec(t.nota)} · ${num(t.alunos)} alunos · ${horas(t.duracao_horas)}</p>${link(t,"Ver curso na Udemy").replace("<a","<a class=bt")}</div></div></div>
+<div class="kpi" id="sobre"><div><strong>${num(d.instrutor.alunos)}</strong><span>alunos</span></div><div><strong>${dec(d.instrutor.nota)}</strong><span>nota do instrutor</span></div><div><strong>${num(d.instrutor.avaliacoes)}</strong><span>avaliações</span></div><div><strong>${num(d.horas)}</strong><span>horas de conteúdo</span></div></div>
+<div id="cursos">${d.temas.map(t=>`<section><h2>${esc(t.nome)}<span>${t.cursos.length} cursos</span></h2><div class="tr">${t.cursos.map(c=>link(c,`${capa(c)}<h3>${esc(c.titulo)}</h3><p>★ ${dec(c.nota)} · ${num(c.alunos)} alunos · ${horas(c.duracao_horas)}</p>`)).join("")}</div></section>`).join("")}</div>`});
+</script></body></html>
